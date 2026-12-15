@@ -1,0 +1,154 @@
+:root{--book-gold:#e6c48b;--book-ink:#38291f;--night-ink:#191f1b;--paper-left:#e1c799;--paper-right:#f3e3bf;--page-shadow:#67452c58;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
+html{scroll-behavior:auto}
+body{margin:0;color:var(--book-ink);background:var(--grain),radial-gradient(ellipse at 47% 14%,#474b32 0%,#1e2b22 46%,#181d1b 95%);background-attachment:fixed;font-family:var(--sans);line-height:1.52}
+.book-header{max-width:1210px;margin:auto;padding:1.05rem clamp(.85rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;gap:.65rem;color:#f5e8ce}
+.book-brand{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:.6rem;font:700 clamp(1.04rem,2.4vw,1.42rem) var(--serif);white-space:nowrap;letter-spacing:-.02em}
+.book-brand img{object-fit:contain;border-radius:50%;flex:none}.book-header nav{display:flex;gap:clamp(.4rem,2vw,1rem);flex-wrap:wrap}
+.book-header nav button,.book-controls button{font:700 .9rem/1.15 var(--sans);color:#f5e8ce;padding:.55rem .72rem;border:1px solid #d7b77a7d;border-radius:8px;background:#19271fb9;cursor:pointer}
+.book-header nav button:hover,.book-controls button:hover:not(:disabled){background:#45513b;color:#fff1cc}.book-controls button:disabled{opacity:.39;cursor:default}
+.book-main{padding:0 clamp(.5rem,4vw,2.2rem) 1.65rem}
+.book-desk{max-width:1140px;margin:auto}.book-binding{position:relative;isolation:isolate;scroll-margin-top:18px;border-radius:15px 20px 22px 13px;background:#3a2a26;border:1px solid #b68c50;box-shadow:0 10px 0 -3px #8c673e,0 14px 0 -6px #cfac71,0 20px 0 -10px #56402d,0 35px 58px #090d0ac2}
+.spread-holder{position:relative;z-index:1;overflow:hidden;border-radius:14px 19px 19px 12px}
+.book-spread{display:grid;grid-template-columns:1fr 1fr;min-height:525px;align-items:stretch;position:relative;background:#f3e3bf}
+.paper-spread::after{content:"";position:absolute;pointer-events:none;left:50%;top:0;bottom:0;width:22px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#43291d35 47%,#39281d66 50%,#ffffed5c 55%,transparent)}
+.leaf-art,.leaf-copy{min-width:0;position:relative;padding:clamp(1.1rem,4.6vw,3.4rem);overflow-wrap:break-word}
+.leaf-art{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;touch-action:pan-y;background:var(--grain),radial-gradient(ellipse at 37% 31%,#f5e4ba,transparent 65%),linear-gradient(90deg,#e1c897,#f0ddb4 79%,#c6a271)}
+.leaf-copy{background:var(--grain),linear-gradient(90deg,#dcc191 0%,#f5e6c4 7%,#f6e7c7 88%,#ead4a9 100%);align-content:center;font-size:clamp(.94rem,1.32vw,1.03rem)}
+.leaf-copy h1{font:500 clamp(2.05rem,4.2vw,4.2rem)/.99 var(--serif);letter-spacing:-.046em;margin:0 0 1rem;color:#3c2b20}.leaf-copy h1:focus{outline:none}.leaf-copy h3{font:740 1.05rem/1.3 var(--sans);color:#543923;letter-spacing:0;margin:1rem 0 .4rem}
+.leaf-copy p{margin:.68rem 0}.leaf-copy ul{margin:.58rem 0;padding-left:1.2rem}.leaf-copy li+li{margin-top:.33rem}.leaf-copy .leaf-tag,.art-label,.cover-imprint{font-size:.76rem;font-weight:760;color:#754c33;letter-spacing:.14em;margin:0 0 .75rem;text-transform:uppercase}
+.leaf-copy .chapter-lead{font:1.18rem/1.48 var(--serif);max-width:38ch}.leaf-copy .quick-facts{padding:0;margin:.8rem 0}.leaf-copy .quick-facts li{margin-top:0}.leaf-copy .app-actions{margin-top:1rem}.leaf-copy .app-actions .button{background:#435036;color:#fff0cb;text-decoration:none;font-size:.9rem}.leaf-copy a:not(.button){text-underline-offset:.21em}
+.art-frame{width:min(100%,400px);aspect-ratio:1.1;border-radius:46% 46% 15px 14px / 45% 45% 15px 15px;border:1px solid #8b6743;outline:1px solid #b29860;outline-offset:5px;overflow:hidden;box-shadow:0 15px 32px #684c3040;background:#323025}
+.art-frame img{width:100%;height:100%;object-fit:cover}.art-frame.icon-frame{aspect-ratio:1.28;display:grid;place-items:center;background:var(--grain),radial-gradient(ellipse at center,#cba388,#574258)}.art-frame.icon-frame img{width:46%;height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 9px 24px #29232e79}
+[data-chapter=foxfire] .art-frame.icon-frame{background:var(--grain),radial-gradient(ellipse at center,#e3b979,#71453b 90%)}[data-chapter=trees] .art-frame img{object-position:50% 22%}
+.art-caption{font:italic 1.08rem/1.3 var(--serif);margin:.95rem 0 0;color:#5f4433}.brand-banner{width:100%;border:1px solid #72563b;border-radius:12px;box-shadow:0 11px 24px #684c303e}.book-creature{width:125px;height:auto;position:absolute;left:1%;bottom:-5px;pointer-events:none;filter:drop-shadow(0 2px 2px #71543230)}.book-creature .woodland-character{transform:translateY(18px);transition:transform .25s ease-out}.leaf-art:hover .woodland-character{transform:translateY(4px) rotate(-3deg)}
+.cover-spread{background:#233226}.cover-spread .leaf-art,.face-cover.leaf-art{background:var(--grain),radial-gradient(ellipse at 55% 35%,#354c40 0%,#192c27 53%,#221c29 95%)}
+.cover-spread .leaf-copy,.face-cover.leaf-copy{background:var(--grain),linear-gradient(112deg,#172521,#31432d 72%,#242521);color:#faeace}.cover-spread .leaf-copy h1,.face-cover.leaf-copy h1{color:#faeace}.cover-spread .leaf-tag,.cover-imprint,.face-cover .leaf-tag{color:#e5c38a}.cover-imprint{margin-top:1rem}
+.cover-frame{width:min(78%,290px);aspect-ratio:1;border:1px solid #bd995b;border-radius:50%;outline:1px dashed #c5a371;outline-offset:9px;box-shadow:0 0 38px #bca97333}.cover-frame img{width:100%;height:100%;border-radius:50%}
+.book-primary,.book-links button{border:1px solid #815836;color:#36261b;background:linear-gradient(125deg,#f8e5b5,#d7a66c);padding:.6rem .85rem;border-radius:15px 9px 15px 8px;font:760 .92rem var(--sans);cursor:pointer}.book-primary{margin:.28rem 0}.book-primary:hover,.book-links button:hover{background:#fce8b8}.book-primary span{margin-left:.3rem;font-size:1.1em}
+.book-contents{list-style:none;counter-reset:chapter;margin:.6rem 0;padding:0}.book-contents li+li{margin-top:0}.book-contents button{display:grid;grid-template-columns:2.25em 1fr auto;align-items:center;gap:.4rem;width:100%;text-align:left;border:0;border-bottom:1px solid #b49564;background:transparent;padding:.62rem .23rem;font:700 1.13rem var(--serif);color:var(--book-ink);cursor:pointer}.book-contents button span{color:#855e3d;font:700 .82rem var(--sans)}.book-contents button:hover{background:#dfc28b81}.book-links{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.15rem}
+.book-controls{display:flex;align-items:center;justify-content:space-between;gap:.55rem;padding-top:1.55rem;color:#f7e6c4}.book-controls p{font-size:.88rem;margin:0;text-align:center}.book-controls button span{font-size:1.15em}.book-footer{display:flex;justify-content:center;padding:0 1rem 1.5rem;background:transparent;color:#eed6a7;font-size:.86rem}.book-skip{position:absolute;left:1rem;top:1rem;z-index:20;transform:translateY(-160%);padding:.5rem;background:#fff4d9}.book-skip:focus{transform:none}
+.game-spread .leaf-copy{padding:clamp(.85rem,2.1vw,1.7rem);align-content:start}.game-spread .leaf-copy h1{font-size:clamp(1.95rem,3.1vw,3.2rem)}.game-spread .botanical-game-host{min-height:410px}.game-spread .real-game-mount button.btn{border:1px solid #8b6948;padding:.5rem;border-radius:8px;background:#ead8ae;cursor:pointer}.game-spread .real-game-mount .mem .tile{cursor:pointer;border-radius:8px}.game-spread .real-game-mount .mem .tile:disabled{cursor:default}.real-gallery img{max-height:340px}.review-note{font-size:.91rem}
+.turn-stage{position:absolute;z-index:5;inset:0;pointer-events:none;perspective:1600px;perspective-origin:50% 47%;border-radius:inherit}
+.turn-sheet,.turn-stationary{position:absolute;top:0;bottom:0;width:50%;height:100%;margin:0}
+.turn-sheet{z-index:2;transform-style:preserve-3d;will-change:transform}
+.turn-forward .turn-sheet{left:50%;transform-origin:0 50%;animation:turn-fwd 450ms cubic-bezier(.54,.06,.32,.98) forwards}.turn-back .turn-sheet{left:0;transform-origin:100% 50%;animation:turn-bwd 450ms cubic-bezier(.54,.06,.32,.98) forwards}
+.turn-forward .turn-stationary{left:0;z-index:1;animation:old-leaf-hide 450ms steps(1,end) forwards}.turn-back .turn-stationary{left:50%;z-index:1;animation:old-leaf-hide 450ms steps(1,end) forwards}
+.turn-face{position:absolute;inset:0;width:100%;height:100%;margin:0;backface-visibility:hidden;overflow:hidden}
+.turn-front{transform:translateZ(.4px)}.turn-reverse{transform:rotateY(180deg) translateZ(.4px)}
+.turn-face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#39231866,transparent 18%,#fff3cd1a 56%,#5638243d);animation:leaf-light 450ms ease-in-out both}
+@keyframes turn-fwd{0%{transform:rotateY(0deg)}52%{transform:rotateY(-98deg) translateZ(2px)}100%{transform:rotateY(-180deg)}}
+@keyframes turn-bwd{0%{transform:rotateY(0deg)}52%{transform:rotateY(98deg) translateZ(2px)}100%{transform:rotateY(180deg)}}
+@keyframes leaf-light{0%,100%{opacity:.05}55%{opacity:.9}}
+@keyframes old-leaf-hide{66%,100%{visibility:hidden}}
+@media(max-width:740px){.book-header{padding:.55rem .7rem}.book-header nav button{font-size:.82rem}.book-brand img{width:34px;height:34px}.book-spread{grid-template-columns:1fr;min-height:0}.book-spread::after{display:none}.leaf-art{padding:1.15rem .95rem 1rem;min-height:168px;border-bottom:1px solid #b29361}.leaf-copy{align-content:start;padding:1.25rem 1.05rem 1.5rem}.leaf-copy h1{font-size:clamp(1.95rem,8.8vw,3.3rem)}.leaf-art .art-frame{width:min(56%,270px);aspect-ratio:1.65;border-radius:42% 42% 11px 11px / 47% 47% 11px 11px}.leaf-art .art-frame img{max-height:155px}.leaf-art .art-frame.icon-frame img{width:auto;max-width:46%;max-height:70%;object-fit:contain}.art-caption{font-size:.94rem;margin:.75rem 0 0}.cover-frame{width:min(41%,160px)}.cover-imprint{margin:.8rem 0 0}.art-label{margin:0 0 .45rem}.book-creature{left:1%;width:100px}.turn-stage{perspective:1100px}.turn-sheet{width:100%;clip-path:inset(0 round 12px)}.turn-forward .turn-sheet{left:0;transform-origin:left 50%}.turn-back .turn-sheet{left:0;transform-origin:right 50%}.turn-face.leaf-copy{padding:2rem 1.15rem}.turn-face.turn-reverse{opacity:0}.game-spread .leaf-copy{padding:.86rem .48rem 1rem}.game-spread .leaf-copy>h1,.game-spread .leaf-copy>p{margin-inline:.38rem}.real-game-mount[data-real-game=botanical]{margin-inline:0}.book-controls{padding-top:1.24rem}.book-controls button{font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){.book-creature .woodland-character{transition:none}.turn-stage{display:none}}
+
+/* A fixed-size volume: only its readable leaf scrolls, not its binding. */
+.book-binding{--volume-height:clamp(490px,calc(100vh - 165px),730px);--volume-height:clamp(490px,calc(100svh - 165px),730px);height:var(--volume-height)}
+.spread-holder,.book-spread{height:100%;min-height:0}
+.book-spread{grid-template-rows:minmax(0,1fr)}
+.book-spread>.leaf-art{min-height:0;overflow:hidden}
+.leaf-art .art-frame{flex-shrink:1;min-height:0}
+.book-spread>.leaf-copy{min-height:0;overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain;align-content:safe center;scrollbar-width:thin;scrollbar-color:#a27d50 transparent}
+.book-spread.game-spread>.leaf-copy{align-content:start}
+.book-spread>.leaf-copy:focus-visible{outline:2px solid #8a6442;outline-offset:-4px}
+.turn-face,.turn-stationary,.turn-face.book-spread>.leaf-copy{overflow:hidden;scrollbar-width:none}
+@media(max-width:740px){
+ .book-binding{--volume-height:clamp(410px,calc(100vh - 122px),690px);--volume-height:clamp(410px,calc(100svh - 122px),690px)}
+ .book-spread{grid-template-rows:clamp(139px,34%,216px) minmax(0,1fr)}
+ .book-spread>.leaf-art{padding:.52rem .85rem .45rem}
+ .leaf-art .art-label,.cover-imprint{flex:none;font-size:.66rem;margin:0 0 .38rem}
+ .leaf-art .art-frame{width:min(59%,230px);height:min(70%,126px);aspect-ratio:auto;flex-shrink:1}
+ .leaf-art .art-frame img{max-height:none}
+ .leaf-art .art-caption{flex:none;font-size:.86rem;margin:.5rem 0 0}
+ .leaf-art .cover-frame{width:auto;height:min(72%,132px);flex-shrink:1}
+ .leaf-art .cover-imprint{margin:.55rem 0 0}
+ .book-spread>.leaf-copy{align-content:start}
+}
+
+/* Detached game leaves retain the active page’s type and margins while turning. */
+.leaf-copy.face-game{padding:clamp(.85rem,2.1vw,1.7rem);align-content:start}.leaf-copy.face-game h1{font-size:clamp(1.95rem,3.1vw,3.2rem)}
+
+/* The scroll-free edition. Available space is measured and filled with whole
+   paragraphs and list items. At extreme zoom the document can still reflow. */
+.book-header{padding-block:.55rem}
+.book-main{padding-bottom:.65rem}
+.book-footer{padding-bottom:.55rem}
+.book-controls{padding-top:.84rem}
+.book-binding{--volume-height:clamp(415px,calc(100svh - 143px),730px)}
+.book-spread>.leaf-copy{overflow:visible;scrollbar-gutter:auto;font-size:1rem;overscroll-behavior:auto;align-content:safe center}
+.leaf-body{display:flow-root}
+.leaf-body>:first-child{margin-top:0}
+.leaf-body>:last-child{margin-bottom:0}
+.book-contents{counter-reset:chapter var(--chapter-start,0)}
+.real-gallery a{aspect-ratio:10/15}
+.real-gallery img{height:100%;min-height:0}
+.pagination-probe{position:absolute;inset:0;visibility:hidden;pointer-events:none;overflow:hidden}
+.pagination-probe>.book-spread{height:100%}
+.game-spread .leaf-copy{display:grid;grid-template-rows:auto auto minmax(0,1fr);align-content:normal;align-items:start;padding:clamp(.65rem,2vw,1.4rem)}
+.game-spread .leaf-tag{margin-bottom:.35rem}
+.game-spread .leaf-copy h1{font-size:clamp(1.65rem,2.75vw,2.65rem);margin-bottom:.6rem}
+.game-spread .leaf-body,.game-spread .real-game-mount{height:100%;min-height:0;min-width:0}
+.game-spread .botanical-game-host{min-width:0;min-height:0;height:100%}
+.game-spread .real-game-mount[data-real-game=botanical]{overflow:visible;margin:0}
+.game-spread .real-game-mount[data-real-game=foxwood]{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;justify-items:center;align-content:center;align-items:center;gap:.25rem;padding:.55rem;margin:0 auto;width:100%;container-type:size}
+.game-spread .real-game-mount[data-real-game=foxwood] .memory-fox{height:clamp(26px,12cqh,61px);width:auto;margin:0}
+.game-spread .real-game-mount[data-real-game=foxwood] .status{padding:0}
+.game-spread .real-game-mount .mem{width:min(100%,calc((100cqh - 84px) * 1.333),380px);margin:0;gap:.3rem}
+.turn-face.book-spread>.leaf-copy,.turn-stationary{overflow:hidden}
+.large-print-leaf>.leaf-copy{overflow:visible}
+@media(max-width:740px){
+ .book-header{padding:.4rem .65rem}
+ .book-binding{--volume-height:clamp(415px,calc(100svh - 126px),730px)}
+ .book-spread{grid-template-rows:clamp(94px,26%,175px) minmax(0,1fr)}
+ .book-spread[data-kind=notes]{grid-template-rows:clamp(78px,20%,128px) minmax(0,1fr)}
+ .book-spread>.leaf-copy{padding:.87rem .95rem;align-content:start}
+ .leaf-copy h1{font-size:clamp(1.7rem,7.2vw,2.55rem);margin-bottom:.72rem}
+ .leaf-copy .leaf-tag{margin-bottom:.47rem}
+ .book-contents button{padding-block:.43rem}
+ .book-spread.game-spread{grid-template-rows:minmax(0,1fr)}
+ .game-spread>.leaf-art{display:none}
+ .game-spread>.leaf-copy{align-content:normal;padding:.7rem .65rem}
+ .game-spread .leaf-copy>h1,.game-spread .leaf-copy>p{margin-inline:0}
+ .book-controls{padding-top:.8rem}
+}
+.game-spread .botanical-game-host{container-type:size}
+.pagination-probe{bottom:auto;height:calc(var(--volume-height) - 2px)}
+.book-binding:has(.large-print-leaf){height:calc(var(--volume-height) + var(--overset,0px))}
+@media(max-width:740px){
+ .game-spread .leaf-copy h1{font-size:clamp(1.45rem,5.8vw,2rem)}
+ .game-spread .leaf-tag{margin-bottom:.25rem}
+}
+@media(max-width:740px){
+ .book-header nav{flex-wrap:nowrap;gap:.35rem}
+ .book-header nav button{padding:.48rem .5rem}
+ .book-brand{gap:.31rem;font-size:1.04rem}
+ .book-brand img{width:29px;height:29px}
+ .book-controls button{white-space:nowrap;padding:.45rem .5rem}
+}
+@media(max-width:740px){
+ .book-main{padding-bottom:.3rem}
+ .book-footer{padding-bottom:.18rem}
+ .book-controls{padding-top:.6rem}
+}
+
+/* A visible strip of paper beneath the last line makes each turn feel
+   intentional. Match it on the detached faces during the animation. */
+:root{--paper-foot:clamp(1.55rem,4.6svh,2.3rem)}
+.book-spread:not(.game-spread)>.leaf-copy,
+.leaf-copy:is(.turn-face,.turn-stationary):not(.face-game){
+ padding-block-end:max(var(--paper-foot),clamp(1.1rem,4.6vw,3.4rem));
+}
+@media(max-width:740px){
+ .book-spread:not(.game-spread)>.leaf-copy,
+ .leaf-copy:is(.turn-face,.turn-stationary):not(.face-game){
+  padding-block-end:var(--paper-foot);
+ }
+}
+@media(max-width:360px){
+ /* On the narrowest phones, give the longest reading leaves room without
+    shrinking their text or weakening the bottom margin. */
+ .book-spread[data-kind=notes]{grid-template-rows:clamp(66px,17%,115px) minmax(0,1fr)}
+ .book-spread[data-chapter=about]{grid-template-rows:clamp(84px,21%,154px) minmax(0,1fr)}
+ .book-spread[data-chapter=about] .brand-banner{max-height:74%;object-fit:contain}
+}

@@ -1,0 +1,69 @@
+/* Full-screen play keeps the puzzle and assistance in one view.
+   The garden and journal remain separate screens. Compact embeds retain host sizing. */
+.game-shell[data-screen=play][data-chrome=full]{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;box-sizing:border-box;padding-bottom:max(8px,env(safe-area-inset-bottom));padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.game-shell[data-screen=play][data-chrome=full] header{box-sizing:border-box;flex-shrink:0;width:100%;min-height:52px;height:52px;padding:8px 24px;flex-wrap:nowrap}
+.game-shell[data-screen=play][data-chrome=full] .brand-icon{font-size:32px}
+.game-shell[data-screen=play][data-chrome=full] .wordmark{font-size:8px}
+.game-shell[data-screen=play][data-chrome=full] .greenhouse-nav{flex-shrink:0;padding:5px 15px 7px;gap:8px}
+.game-shell[data-screen=play][data-chrome=full] .greenhouse-nav button{min-height:36px;padding:7px 14px}
+.game-shell[data-screen=play][data-chrome=full] main{display:flex;flex:1;min-height:0;width:100%;max-width:1040px;margin:0 auto;padding:0 20px;box-sizing:border-box}
+.game-shell[data-screen=play][data-chrome=full] .title-block,
+.game-shell[data-screen=play][data-chrome=full] footer,
+.game-shell[data-screen=play][data-chrome=full] .essence-key,
+.game-shell[data-screen=play][data-chrome=full] .living-garden,
+.game-shell[data-screen=play][data-chrome=full] .score-readout{display:none}
+.game-shell[data-screen=play][data-chrome=full] .game{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto auto;gap:4px;flex:1;width:100%;max-width:none;min-height:0;margin:0;padding:0 18px 10px;box-sizing:border-box}
+.game-shell[data-screen=play][data-chrome=full] .game-meta{min-height:34px;padding:5px 0;box-sizing:border-box;flex-wrap:nowrap}
+.game-shell[data-screen=play][data-chrome=full] .level{min-width:0;flex:1}
+.game-shell[data-screen=play][data-chrome=full] .level>span:nth-child(2){white-space:nowrap}
+.game-shell[data-screen=play][data-chrome=full] .level-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.game-shell[data-screen=play][data-chrome=full] .moves{flex-shrink:0}
+.game-shell[data-screen=play][data-chrome=full] .difficulty-readout{padding:0;font-size:9px;line-height:16px}
+.game-shell[data-screen=play][data-chrome=full] .board-wrap{min-height:0;min-width:0;padding:0;margin:0;position:relative;box-sizing:border-box}
+.game-shell[data-screen=play][data-chrome=full] .board{display:grid;grid-template-columns:repeat(var(--board-columns,3),var(--vial-width,70px));grid-template-rows:repeat(var(--board-rows,2),var(--vial-height,100px));column-gap:var(--vial-column-gap,8px);row-gap:var(--vial-row-gap,16px);justify-content:center;align-content:center;align-items:center;width:100%;height:calc(100% - 12px);min-height:0;max-width:none;margin:0;background:none}
+.game-shell[data-screen=play][data-chrome=full] .vial{width:var(--vial-width,70px);height:var(--vial-height,100px);min-width:44px;padding:0}
+.game-shell[data-screen=play][data-chrome=full] .vial-label{bottom:-10px;font-size:8px;line-height:10px}
+.game-shell[data-screen=play][data-chrome=full] .vial.complete:after{left:auto;right:5px;bottom:0;font-size:9px}
+.game-shell[data-screen=play][data-chrome=full] .vial.extra-pipette:before{right:5px;bottom:0;font-size:12px}
+.game-shell[data-screen=play][data-chrome=full] .message{padding:0 5px;min-height:28px;margin:0;display:flex;align-items:center;justify-content:center;font-size:10px;line-height:1.4;text-wrap:balance}
+.game-shell[data-screen=play][data-chrome=full] .controls{margin:0;gap:10px}
+.game-shell[data-screen=play][data-chrome=full] .controls .game-button{height:44px;min-height:44px;max-width:170px;flex:1;font-size:15px}
+.game-shell[data-screen=play][data-chrome=full] .assistance-controls{width:100%;max-width:350px;margin:2px auto 0}
+.game-shell[data-screen=play][data-chrome=full] .extra-pipette-button{min-height:44px;height:44px;max-width:none;padding:4px 14px;gap:12px;border-radius:23px}
+.game-shell[data-screen=play][data-chrome=full] .extra-pipette-icon svg{width:23px;height:23px}
+.game-shell[data-screen=play][data-chrome=full] .assistance-copy{flex-direction:row;align-items:center;gap:12px}
+.game-shell[data-screen=play][data-chrome=full] .assistance-copy>span{font-size:15px}
+.game-shell[data-screen=play][data-chrome=full] .assistance-copy small{font-size:7px;letter-spacing:.4px}
+.game-shell[data-screen=play][data-chrome=full] .assistance-leaf{font-size:23px}
+.game-shell[data-screen=play][data-chrome=full] #extra-pipette-description{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container(max-width:500px){
+  .game-shell[data-screen=play][data-chrome=full] header{padding:7px 16px;height:50px;min-height:50px}
+  .game-shell[data-screen=play][data-chrome=full] .header-actions{gap:7px}
+  .game-shell[data-screen=play][data-chrome=full] .icon-button{width:34px;height:34px}
+  .game-shell[data-screen=play][data-chrome=full] .greenhouse-nav{gap:5px;padding:4px 12px 7px}
+  .game-shell[data-screen=play][data-chrome=full] .greenhouse-nav button{padding:8px 6px}
+  .game-shell[data-screen=play][data-chrome=full] main{padding:0 8px}
+  .game-shell[data-screen=play][data-chrome=full] .game{padding:0 9px 8px;gap:3px;border-radius:12px}
+  .game-shell[data-screen=play][data-chrome=full] .game-meta{min-height:32px;padding:4px 0;gap:5px}
+  .game-shell[data-screen=play][data-chrome=full] .level-name{font-size:12px}
+  .game-shell[data-screen=play][data-chrome=full] .difficulty-readout{font-size:8px;letter-spacing:.4px}
+  .game-shell[data-screen=play][data-chrome=full] .controls{gap:7px}
+  .game-shell[data-screen=play][data-chrome=full] .controls .game-button{font-size:14px;gap:6px}
+  .game-shell[data-screen=play][data-chrome=full] .key{display:none}
+}
+@media(max-height:500px) and (min-width:600px){
+  .game-shell[data-screen=play][data-chrome=full] header{height:42px;min-height:42px;padding:4px 22px}
+  .game-shell[data-screen=play][data-chrome=full] .greenhouse-nav{padding:2px 15px 4px}
+  .game-shell[data-screen=play][data-chrome=full] .greenhouse-nav button{min-height:30px;padding:5px 13px}
+  .game-shell[data-screen=play][data-chrome=full] .game{grid-template-columns:minmax(0,1fr) 160px;grid-template-rows:32px minmax(0,1fr) 44px;column-gap:16px;row-gap:5px;padding:0 14px 8px}
+  .game-shell[data-screen=play][data-chrome=full] .game-meta{grid-column:1;grid-row:1}
+  .game-shell[data-screen=play][data-chrome=full] .difficulty-readout{display:none}
+  .game-shell[data-screen=play][data-chrome=full] .board-wrap{grid-column:1;grid-row:2 / 4}
+  .game-shell[data-screen=play][data-chrome=full] .message{grid-column:2;grid-row:1;min-height:0;font-size:8px}
+  .game-shell[data-screen=play][data-chrome=full] .controls{grid-column:2;grid-row:2;flex-direction:column;justify-content:center;gap:5px}
+  .game-shell[data-screen=play][data-chrome=full] .controls .game-button{flex:0 0 44px;max-width:none;width:100%}
+  .game-shell[data-screen=play][data-chrome=full] .assistance-controls{grid-column:2;grid-row:3;margin:0}
+  .game-shell[data-screen=play][data-chrome=full] .assistance-copy{gap:2px;flex-direction:column;align-items:flex-start}
+  .game-shell[data-screen=play][data-chrome=full] .assistance-copy>span{font-size:13px}
+  .game-shell[data-screen=play][data-chrome=full] .assistance-leaf{display:none}
+}
